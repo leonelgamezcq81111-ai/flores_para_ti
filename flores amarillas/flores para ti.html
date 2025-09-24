@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flores Amarillas para Ti 💛</title>
+<style>
+  @media (max-width: 600px) {
+  .envelope {
+    width: 180px;
+    height: 110px;
+  }
+
+  .envelope::before {
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-bottom: 55px solid #f4a261;
+  }
+
+  .message {
+    max-width: 90%;
+    font-size: 15px;
+    padding: 15px;
+  }
+
+  .audio-button {
+    width: 90%;
+    font-size: 16px;
+    padding: 12px;
+    touch-action: manipulation;
+  }
+
+  .collage img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .gif-left,
+  .gif-right {
+    width: 90px;
+    top: 10%;
+  }
+}
+<style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fffbe6;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding-top: 50px;
+    }
+
+    .envelope {
+      width: 200px;
+      height: 120px;
+      background: #fff;
+      border: 2px solid #f4a261;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      z-index: 10;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 60px solid #f4a261;
+      z-index: 2;
+      transition: all 0.4s ease;
+    }
+
+    .heart {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      color: red;
+      z-index: 3;
+    }
+
+    .message {
+      margin-top: 20px;
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      padding: 20px;
+      border-radius: 10px;
+      display: none;
+      max-width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 5;
+    }
+
+    .envelope.open::before {
+      transform: rotateX(deg);
+      opacity: 0;
+    }
+
+    .envelope.open + .message {
+      display: block;
+    }
+
+    .gif-left,
+    .gif-right {
+      position: absolute;
+      top: 20%;
+      width: 500px;
+      z-index: 1;
+    }
+
+    .gif-left {
+      left: 50px;
+    }
+
+    .gif-right {
+      right: 50px;
+    }
+
+    .collage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 40px;
+      justify-content: center;
+    }
+
+    .collage img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      border: 2px solid #ffeb3b;
+    }
+
+    .audio-button {
+      margin-top: 20px;
+      background-color: #fffb00;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      color: #333;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    .audio-button {
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 25px;
+  background-color: #ffeb3b; /* Amarillo chillón */
+  color: #000;
+  cursor: pointer;
+  touch-action: manipulation; /* Este ayuda en móviles */
+}
+
+    .audio-button:hover {
+      background-color: #fff9c4;
+    }
+
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('123.jpg'); /* Cambia esto al nombre y ruta correcta */
+  background-size: cover;       /* Ajusta la imagen para que cubra toda la pantalla */
+  background-position: center;  /* Centra la imagen */
+  background-repeat: no-repeat; /* Evita que se repita */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://example.com/imagenes/flor1.gif" alt="Flor Izquierda" class="gif-left" />
+    <img src="https://example.com/imagenes/11.gif" alt="Flor Derecha" class="gif-right" />
+
+    <!-- Flores GIFs -->
+    <img src="flor1.gif" alt="Flor Izquierda" class="gif-left" />
+    <img src="11.gif" alt="Flor Derecha" class="gif-right" />
+
+    <!-- Sobre con corazón -->
+    <div class="envelope" id="envelope">
+      <div class="heart">ღ</div>
+    </div>
+
+    <!-- Mensaje oculto al inicio -->
+    <div class="message" id="message">
+      <h3>🌼 Para ti, mi HANNA 🌼</h3>
+      <p>Hoy te regalo flores amarillas porque... NO SE!! por primavera. solo por eso JAJAJA. y a demas estoy aburrido DEJAME!! 💛</p>
+    </div>
+
+    <!-- Botón para reproducir la canción -->
+    <button class="audio-button" onclick="toggleAudio()">Reproduceme🎧 </button>
+    <audio id="audio" src="25.mp3"></audio>
+
+    <!-- Collage de fotos -->
+    <div class="collage">
+      <img src="12.jpeg" alt="Foto 1">
+      <img src="23.jpeg" alt="Foto 2">
+      <img src="34.jpeg" alt="Foto 3">
+      <img src="45.jpeg" alt="Foto 4">
+      <!-- Agrega más imágenes si quieres -->
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const audio = document.getElementById('audio');
+    let isPlaying = false;
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+    });
+
+    function toggleAudio() {
+      if (isPlaying) {
+        audio.pause();
+      } else {
+        audio.play();
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Detener la música si el usuario sale de la pestaña
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        audio.pause();
+        isPlaying = false;
+      }
+    });
+  </script>
+</body>
+</html>
